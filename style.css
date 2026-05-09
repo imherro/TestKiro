@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #fff;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 360px;
+  background: #23233a;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.display {
+  background: #181826;
+  border-radius: 14px;
+  padding: 18px 20px;
+  text-align: right;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.history {
+  font-size: 14px;
+  color: #8a8aa3;
+  min-height: 20px;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.current {
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  word-wrap: break-word;
+  word-break: break-all;
+  line-height: 1.1;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  height: 62px;
+  border: none;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #fff;
+  background: #34344a;
+  transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.key:hover {
+  background: #3f3f5a;
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key.num {
+  background: #3a3a55;
+}
+
+.key.func {
+  background: #4a4a66;
+  color: #ffd27a;
+}
+
+.key.op {
+  background: linear-gradient(135deg, #ff8a3d, #ff6a00);
+  color: #fff;
+}
+
+.key.op:hover {
+  filter: brightness(1.1);
+}
+
+.key.equals {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: #fff;
+}
+
+.key.equals:hover {
+  filter: brightness(1.1);
+}
+
+.key.zero {
+  grid-column: span 1;
+}
+
+.key.active-op {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+@media (max-width: 380px) {
+  .key {
+    height: 56px;
+    font-size: 20px;
+  }
+  .current {
+    font-size: 36px;
+  }
+}
